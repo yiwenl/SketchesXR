@@ -38,7 +38,9 @@ TLS_CERT=.cert/lan.pem TLS_KEY=.cert/lan-key.pem pnpm dev
 
 自訂私鑰必須位於 `.cert/` 或專案外，符號連結的來源與實際目標也要符合此限制。開發伺服器不提供 `.cert/`，也不使用 Vite 的 public 目錄。自動產生的憑證以單一 PEM 原子更新，確保同時啟動 dev／preview 時公私鑰仍配對。
 
-手機 Chrome 開啟 `chrome://flags/#webxr-webgpu-binding`，啟用 WebXR-WebGPU binding 並重新啟動。手機需要支援 ARCore／immersive-ar；當瀏覽器版本未提供這個實驗功能時，頁面會保留桌面預覽並顯示原因。確認網址沒有憑證錯誤，允許 AR 權限後按 **Enter AR**。緩慢移動手機找平面，看到標記後輕點放置；雙指縮放範圍為 0.1–5。Reset 可重新放置，Exit AR 返回預覽。真機應測試退出後重新進入、拒絕權限和追蹤短暫中斷。
+手機 Chrome 開啟 `chrome://flags/#webxr-webgpu-binding`，啟用 WebXR-WebGPU binding 並重新啟動。手機需要支援 ARCore／immersive-ar；當瀏覽器版本未提供這個實驗功能時，頁面會保留桌面預覽並顯示原因。確認網址沒有憑證錯誤，允許 AR 權限後按 **Enter AR**。緩慢移動手機找平面，看到標記後輕點放置；雙指縮放範圍為 0.1–5。Clear 可重新放置，Exit AR 返回預覽。真機應測試退出後重新進入、拒絕權限和追蹤短暫中斷。
+
+雙指縮放與畫面上的 Clear／Exit AR 需要瀏覽器提供 DOM overlay。若裝置只支援 AR 而沒有 DOM overlay，仍可點擊放置，請使用瀏覽器的原生退出操作；該環境不提供雙指縮放及畫面控制項。
 
 詳細規範：[WebXR/WebGPU binding](https://immersive-web.github.io/webxr-webgpu-binding/)。本版不要求 raw camera access、depth sensing 或 anchors；相機畫面由瀏覽器 compositor 合成，未提供 shader 相機貼圖。
 
