@@ -1,0 +1,13 @@
+{
+  "name": "sketches-xr-monorepo",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "npm run dev --prefix hub",
+    "build": "npm run build --prefix hub",
+    "lint": "npm run lint --prefix hub",
+    "test": "node --test tests/*.test.mjs",
+    "stage:site": "node scripts/stage-site.mjs",
+    "check:site": "node scripts/check-site.mjs"
+  }
+}
