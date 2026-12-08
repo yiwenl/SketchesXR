@@ -8,6 +8,7 @@ Native WebXR experiments by [Yi-Wen Lin](https://wensday.co/).
 
 - `hub/`: maintained Next.js gallery, About page, experiment wrappers and cover assets.
 - `experiments/`: original experiment source and committed builds. Existing URLs remain unchanged.
+- `experiments/template/`: [Belfast Rust/WebGPU XR starter](experiments/template/README.md), with HTTPS Wi-Fi development and Android Chrome AR.
 - `v1/`: archived first-generation hub.
 - `scripts/` and `tests/`: static-site packaging and regression checks.
 
@@ -36,7 +37,7 @@ npm run stage:site
 npm run check:site
 ```
 
-`npm test` requires the production export from `npm run build`. It checks the gallery order, stable numeric routes, metadata, assets, XR iframe permissions and packaging. Staging copies `hub/out` and Git-tracked `experiments/` files into `_site/`, excluding untracked local dependencies. Add new experiment builds to Git before staging them. The final check resolves local links and script/style/image resources, including experiment entrypoints.
+`npm test` requires the production export from `npm run build`. It checks the gallery order, stable numeric routes, metadata, assets, XR iframe permissions and packaging. Staging copies `hub/out` and Git-tracked `experiments/` files into `_site/`, excluding untracked local dependencies and the development-only `experiments/template/`. Add new experiment builds to Git before staging them. The final check resolves local links and script/style/image resources, including experiment entrypoints.
 
 Staging also adds directory entrypoints for hub routes, so `/exps/0`, `/exps/0/` and `/exps/0.html` continue to work on static hosts.
 
@@ -44,7 +45,8 @@ Staging also adds directory entrypoints for hub routes, so `/exps/0`, `/exps/0/`
 
 - **Hub CI:** pull requests and pushes affecting the hub, experiments, scripts, tests or workflow configuration run the verification sequence.
 - **Deploy GitHub Pages:** pushes to `master` and manual runs on `master` validate the site and deploy `_site/`.
-- **Dependabot:** monthly npm updates for `/hub` only.
+- **XR Template CI:** native Rust tests, XR lifecycle/input tests, WASM and production build for the Belfast template.
+- **Dependabot:** monthly npm updates for `/hub` and `/experiments/template`.
 
 In GitHub repository **Settings → Pages**, set **Source** to **GitHub Actions**. The production base path is `/SketchesXR`; there is no manual copy-to-root deployment step. Root-level npm commands delegate hub development, linting and building to its separate lockfile.
 
@@ -56,4 +58,4 @@ Append to `hub/src/app/model/data.js` without reordering earlier entries: the ar
 
 Experiments require a compatible WebXR browser and device, and a secure context. Desktop hub checks do not replace testing an immersive session on XR hardware. Individual experiments retain their original code and dependencies; some use external fonts and may behave differently across platforms. Animated previews are the original GIFs and can be large.
 
-Source tooling: [Alfrid](https://github.com/yiwenl/Alfrid).
+New template: [Belfast](https://github.com/yiwenl/belfast). Legacy experiments: [Alfrid](https://github.com/yiwenl/Alfrid).
