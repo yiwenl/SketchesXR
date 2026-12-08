@@ -1,0 +1,8 @@
+# Keep updates scoped to the maintained hub, leaving legacy sketches alone.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /hub
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
