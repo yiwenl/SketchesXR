@@ -13,7 +13,7 @@ export async function stageSite(root = repo) {
     cwd: root,
     encoding: "utf8",
     maxBuffer: 16 * 1024 * 1024,
-  }).split("\0").filter(Boolean);
+  }).split("\0").filter((file) => file && !file.startsWith("experiments/template/"));
 
   await rm(output, { recursive: true, force: true });
   await cp(exported, output, {

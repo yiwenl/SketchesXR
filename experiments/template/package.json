@@ -1,0 +1,30 @@
+{
+  "name": "@sketches-xr/template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/watch-wasm.mjs --vite",
+    "dev:localhost": "node scripts/watch-wasm.mjs --vite --localhost",
+    "watch:wasm": "node scripts/watch-wasm.mjs",
+    "build:wasm": "wasm-pack build . --target web --out-dir pkg --out-name experiment --dev -- --locked",
+    "build:wasm:release": "wasm-pack build . --target web --out-dir pkg --out-name experiment -- --locked",
+    "build": "pnpm build:wasm:release && pnpm typecheck && vite build",
+    "preview": "vite preview --mode lan",
+    "preview:localhost": "vite preview --mode localhost",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "@webgpu/types": "^0.1.69",
+    "@types/webxr": "^0.5.23",
+    "@types/node": "^22.0.0"
+  }
+}

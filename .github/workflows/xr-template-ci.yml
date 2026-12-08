@@ -1,0 +1,58 @@
+name: XR Template CI
+
+on:
+  pull_request:
+    paths: ["experiments/template/**", ".github/workflows/xr-template-ci.yml"]
+  push:
+    paths: ["experiments/template/**", ".github/workflows/xr-template-ci.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: xr-template-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: SketchesXR/experiments/template
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: SketchesXR
+      - uses: actions/checkout@v6
+        with:
+          repository: yiwenl/belfast
+          ref: 9c479df2049933b387e041d4ce71ddbd0b0873f8
+          path: Belfast
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: SketchesXR/experiments/template/package.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: SketchesXR/.nvmrc
+          cache: pnpm
+          cache-dependency-path: SketchesXR/experiments/template/pnpm-lock.yaml
+      - uses: dtolnay/rust-toolchain@1.94.1
+        with:
+          targets: wasm32-unknown-unknown
+          components: rustfmt
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: SketchesXR/experiments/template
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Rust format and scene tests
+        run: |
+          cargo fmt --check
+          cargo test --locked
+      - name: XR lifecycle, input and developer tooling tests
+        run: pnpm test
+      - name: Install wasm-pack
+        run: cargo install wasm-pack --version 0.14.0 --locked
+      - name: WASM, TypeScript and production build
+        run: pnpm build

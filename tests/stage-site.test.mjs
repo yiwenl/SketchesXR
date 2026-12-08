@@ -20,6 +20,7 @@ test("Pages staging ships tracked experiments and discards untracked dependencie
   await put("hub/out/exps/0/__next._tree.txt", "route data");
   await put("experiments/demo/dist/index.html", "experiment");
   await put("experiments/demo/dist/assets/shader.frag", "shader");
+  await put("experiments/template/src/lib.rs", "development template");
   await put("_site/stale.html", "old export");
   execFileSync("git", ["init", "--quiet"], { cwd: root });
   execFileSync("git", ["add", "experiments"], { cwd: root });
@@ -40,7 +41,7 @@ test("Pages staging ships tracked experiments and discards untracked dependencie
     assert.equal(await readFile(path.join(root, "_site", file), "utf8"), contents);
   }
   await access(path.join(root, "_site/.nojekyll"));
-  for (const file of ["stale.html", "experiments/demo/node_modules", "experiments/demo/scratch.txt", "experiments/demo/local-link"]) {
+  for (const file of ["stale.html", "experiments/template", "experiments/demo/node_modules", "experiments/demo/scratch.txt", "experiments/demo/local-link"]) {
     await assert.rejects(access(path.join(root, "_site", file)), { code: "ENOENT" });
   }
 });

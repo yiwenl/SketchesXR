@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Belfast XR Template</title>
+  </head>
+  <body>
+    <canvas aria-label="Belfast XR 3D preview"></canvas>
+    <div id="xr-overlay">
+      <aside class="panel" aria-label="Experiment controls">
+        <h1>Belfast XR</h1>
+        <p id="status" role="status">Loading preview…</p>
+        <div class="controls" data-xr-controls>
+          <button type="button" id="toggle-ar" disabled>Enter AR</button>
+          <button type="button" id="reset-placement" hidden>Clear</button>
+        </div>
+        <p id="error" role="alert" hidden></p>
+      </aside>
+    </div>
+    <script type="module" src="/web/main.ts"></script>
+  </body>
+</html>

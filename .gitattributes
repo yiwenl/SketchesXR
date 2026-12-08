@@ -1,0 +1,4 @@
+# Keep the pinned upstream crate collapsed in pull request diffs.
+experiments/template/vendor/wgpu/** linguist-vendored
+# Preserve upstream Markdown hard line breaks without changing vendored content.
+experiments/template/vendor/wgpu/README.md whitespace=-blank-at-eol

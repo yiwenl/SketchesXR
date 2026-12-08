@@ -1,0 +1,99 @@
+:root {
+  color-scheme: dark;
+  color: #f2f4f4;
+  background: #202327;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  width: 100vw;
+  height: 100dvh;
+  touch-action: none;
+}
+
+#xr-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+#xr-overlay[data-active] {
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.panel {
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top));
+  left: max(1rem, env(safe-area-inset-left));
+  right: max(1rem, env(safe-area-inset-right));
+  width: max-content;
+  max-width: min(23rem, 100% - 2rem);
+  box-sizing: border-box;
+  padding: 1rem;
+  border: 1px solid #ffffff24;
+  border-radius: 0.75rem;
+  background: #15181de8;
+  pointer-events: none;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+p {
+  margin: 0.375rem 0 0;
+  color: #d3d9db;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.controls {
+  display: flex;
+  gap: 0.5rem;
+  width: max-content;
+  margin-top: 0.75rem;
+  pointer-events: auto;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid #ffffff33;
+  border-radius: 0.45rem;
+  background: #d1f6df;
+  color: #11291b;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #222830;
+  color: #a4acb5;
+  cursor: default;
+}
+
+button:focus-visible {
+  outline: 2px solid #87e9bc;
+  outline-offset: 3px;
+}
+
+#reset-placement {
+  background: #222830;
+  color: #f2f4f4;
+}
+
+#error {
+  color: #ffb8ad;
+  overflow-wrap: anywhere;
+}
