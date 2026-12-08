@@ -21,7 +21,7 @@
   },
   "devDependencies": {
     "tsx": "^4.23.15",
-    "typescript": "^5.7.2",
+    "typescript": "^7.0.2",
     "vite": "^6.0.3",
     "@webgpu/types": "^0.1.69",
     "@types/webxr": "^0.5.23",
